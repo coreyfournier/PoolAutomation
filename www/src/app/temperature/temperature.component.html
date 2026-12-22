@@ -1,13 +1,15 @@
-<div class="sensor"  *ngFor="let sensor of sensors">
-  <div class="panel panel-default">
+@for (sensor of sensors; track sensor) {
+  <div class="sensor" >
+    <div class="panel panel-default">
       <div class="panel-heading">
-          <h3 class="panel-title">{{sensor.name}}</h3>
+        <h3 class="panel-title">{{sensor.name}}</h3>
       </div>
       <div class="panel-body">
-          <div class="sensor-reading">
-            <span class="sensor-value">{{sensor.temp}} {{sensor.unit}}</span>
-            <app-trend-indicator [trends]="trendsFor(sensor.id)"></app-trend-indicator>
-          </div>
+        <div class="sensor-reading">
+          <span class="sensor-value">{{sensor.temp}} {{sensor.unit}}</span>
+          <app-trend-indicator [trends]="trendsFor(sensor.id)"></app-trend-indicator>
+        </div>
       </div>
-  </div>  
-</div>
+    </div>
+  </div>
+}

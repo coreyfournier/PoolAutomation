@@ -14,7 +14,7 @@ import { DatePipe } from '@angular/common';
 import {FormGroup, FormControl} from '@angular/forms';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import { EventInfo } from '../app.events';
-import * as ApexCharts from 'apexcharts';
+import ApexCharts from 'apexcharts';
 
 export type ChartOptions = {
   series: ApexAxisChartSeries;
@@ -24,6 +24,7 @@ export type ChartOptions = {
 };
 
 @Component({
+  standalone: false,
   selector: 'app-stats',
   templateUrl: './stats.component.html',
   styleUrls: ['./stats.component.css']

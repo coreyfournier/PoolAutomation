@@ -7,6 +7,7 @@ import { DatePipe } from '@angular/common';
 import { EventInfo, ScheduleChangeEvent } from '../app.events';
 
 @Component({
+  standalone: false,
   selector: 'app-schedules',
   templateUrl: './schedules.component.html',
   styleUrls: ['./schedules.component.css']

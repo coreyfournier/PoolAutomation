@@ -62,3 +62,7 @@
     width: 32px;
     height: 32px;
 }
+
+/* keep the chart inside its panel (apexcharts sizes itself from this box) */
+#temperature-chart { width: 100%; overflow: hidden; }
+#temperature-chart apx-chart { display: block; width: 100%; }

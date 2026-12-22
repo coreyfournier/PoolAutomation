@@ -9,6 +9,7 @@ import { TrendService } from '../trends/trend.service';
 import { Trend } from '../trends/trend';
 
 @Component({
+  standalone: false,
   selector: 'app-poolchemistry',
   templateUrl: './poolChemistry.component.html',
   styleUrls: ['./poolChemistry.component.css']

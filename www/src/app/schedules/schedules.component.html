@@ -1,30 +1,40 @@
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <h3 class="panel-title">Schedules</h3>
-        <button mat-button  [routerLink]="['/edit-schedule']">Edit</button>
+  <div class="panel-heading">
+    <h3 class="panel-title">Schedules</h3>
+    <button mat-button  [routerLink]="['/edit-schedule']">Edit</button>
+  </div>
+  <div class="panel-body">
+    <div id="schedule">
+      @if (scheduleInfo.overrides.length > 0;) {
+        <span>Overrides:</span>
+      }
+      @for (override of scheduleInfo.overrides; track override) {
+        <span style='margin-left:2px;'>{{override.displayName}}</span>
+      }
+
+      <table class="table">
+        <tr><th></th><th>Start</th><th>End</th><th>Pumps</th></tr>
+        @for (row of scheduleInfo.schedules; track row) {
+          <tr id="schedule-{{row.id}}" [ngClass]="{'inactive-schedule': !row.isActive, 'active-schedule': row.isRunning}">
+            <th>
+              <span class="schedule-name">{{row.name}}</span>
+              <!-- The dot and the word both say it, so it still reads without color. -->
+              @if (row.isRunning) {
+                <span class="running-badge" title="This schedule has the pumps right now">
+                  <span class="running-schedule"></span>Running
+                </span>
+              }
+            </th>
+            <td>{{datepipe.transform(row.startTime, timeFormat)}}</td>
+            <td>{{datepipe.transform(row.endTime, timeFormat)}} ({{row.duration.toFixed(1)}}hrs)</td>
+            <td>
+              @for (pump of row.pumps; track pump) {
+                <div id="schdule-{{row.id}}-pump-{{pump.id}}">{{pump.displayName}} ({{pump.speedName}})</div>
+              }
+            </td>
+          </tr>
+        }
+      </table>
     </div>
-    <div class="panel-body">
-        <div id="schedule">
-            <span *ngIf="scheduleInfo.overrides.length > 0;">Overrides:</span>
-            <span *ngFor="let override of scheduleInfo.overrides" style='margin-left:2px;'>{{override.displayName}}</span>
-            
-        <table class="table">
-            <tr><th></th><th>Start</th><th>End</th><th>Pumps</th></tr>
-            <tr *ngFor="let row of scheduleInfo.schedules" id="schedule-{{row.id}}" [ngClass]="{'inactive-schedule': !row.isActive, 'active-schedule': row.isRunning}">
-                <th>
-                    <span class="schedule-name">{{row.name}}</span>
-                    <!-- The dot and the word both say it, so it still reads without color. -->
-                    <span *ngIf="row.isRunning" class="running-badge" title="This schedule has the pumps right now">
-                        <span class="running-schedule"></span>Running
-                    </span>
-                </th>
-                <td>{{datepipe.transform(row.startTime, timeFormat)}}</td>
-                <td>{{datepipe.transform(row.endTime, timeFormat)}} ({{row.duration.toFixed(1)}}hrs)</td>
-                <td>
-                    <div *ngFor="let pump of row.pumps" id="schdule-{{row.id}}-pump-{{pump.id}}">{{pump.displayName}} ({{pump.speedName}})</div>
-                </td>
-            </tr>
-        </table>
-    </div>
-    </div>
+  </div>
 </div>

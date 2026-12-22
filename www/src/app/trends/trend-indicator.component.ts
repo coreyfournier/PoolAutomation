@@ -6,6 +6,7 @@ import { Trend } from './trend';
  * The arrow and the sign carry the meaning, the color only reinforces it.
  */
 @Component({
+  standalone: false,
   selector: 'app-trend-indicator',
   templateUrl: './trend-indicator.component.html',
   styleUrls: ['./trend-indicator.component.css']
