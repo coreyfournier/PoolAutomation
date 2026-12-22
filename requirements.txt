@@ -12,6 +12,6 @@ odata-query==0.8.0
 #Packages only for the pi
 smbus2==0.4.2 ; sys_platform == "linux" and platform_machine in "armv7l aarch64"
 adafruit-circuitpython-ssd1306==2.12.16 ; sys_platform == "linux" and platform_machine in "armv7l aarch64"
-requests==2.28.1
+requests==2.33.0
 paho-mqtt==2.1.0
 syslog-rfc5424-formatter==1.2.3
