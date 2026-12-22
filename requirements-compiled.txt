@@ -3,7 +3,7 @@
 #before requirements.txt, so changing anything in requirements.txt doesn't recompile these.
 #Only add a package here if it has to be compiled.
 numpy==2.2.3
-pillow==12.0.0
+pillow==13.0.0
 #Packages only for the pi
 RPi.GPIO==0.7.1 ; sys_platform == "linux" and platform_machine in "armv7l aarch64"
 #Not used directly. Adafruit-Blinka (from adafruit-circuitpython-ssd1306) needs it, and it compiles.
