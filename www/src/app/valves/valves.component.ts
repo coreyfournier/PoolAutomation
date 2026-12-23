@@ -6,6 +6,7 @@ import { environment } from 'src/environments/environment';
 import { EventInfo, ScheduleChangeEvent } from '../app.events';
 
 @Component({
+  standalone: false,
   selector: 'app-valves',
   templateUrl: './valves.component.html',
   styleUrls: ['./valves.component.css']

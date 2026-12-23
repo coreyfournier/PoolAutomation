@@ -1,22 +1,26 @@
-<div class="panel panel-default" *ngFor="let row of variableGroups">
+@for (row of variableGroups; track row) {
+  <div class="panel panel-default">
     <div class="panel-heading">
-        <h3 class="panel-title" id="{{row.isOnVariable}}">{{row.title}}</h3>
+      <h3 class="panel-title" id="{{row.isOnVariable}}">{{row.title}}</h3>
     </div>
     <div class="panel-body">
-        <div *ngFor="let variable of row.variables" class="form-group">
-            <label for="variable-{{variable.name}}">{{variable.displayName}}</label> 
-            <span style='margin-right:5px;'>
-                <mat-slide-toggle 
-                    *ngIf="variable.dataType == 'bool'; else allOthers" 
-                    id='variable-{{variable.name}}'
-                    (toggleChange)="variableChanged(variable, $event)" 
-                    [(ngModel)]="variable.value"
-                    class="form-control">
-                </mat-slide-toggle>
-                <ng-template #allOthers>
-                    <input type='number' id='variable-{{variable.name}}' step='.5' class='form-control' value='{{variable.value}}' style='width:75px;'  (change)="variableChanged(variable, $event)" class="form-control">
-                </ng-template>
-            </span>
+      @for (variable of row.variables; track variable) {
+        <div class="form-group">
+          <label for="variable-{{variable.name}}">{{variable.displayName}}</label>
+          <span style='margin-right:5px;'>
+            @if (variable.dataType == 'bool') {
+              <mat-slide-toggle
+                id='variable-{{variable.name}}'
+                (toggleChange)="variableChanged(variable, $event)"
+                [(ngModel)]="variable.value"
+                class="form-control">
+              </mat-slide-toggle>
+            } @else {
+              <input type='number' id='variable-{{variable.name}}' step='.5' class='form-control' value='{{variable.value}}' style='width:75px;'  (change)="variableChanged(variable, $event)" class="form-control">
+            }
+          </span>
         </div>
+      }
     </div>
-</div>
+  </div>
+}

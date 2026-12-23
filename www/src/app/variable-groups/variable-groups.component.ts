@@ -7,6 +7,7 @@ import { environment } from 'src/environments/environment';
 import { EventInfo, VariableChangeEvent } from '../app.events';
 
 @Component({
+  standalone: false,
   selector: 'app-variable-groups',
   templateUrl: './variable-groups.component.html',
   styleUrls: ['./variable-groups.component.css']  

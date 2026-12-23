@@ -7,6 +7,7 @@ import { Light } from './light';
 import { EventInfo, LightChangeEvent } from '../app.events';
 
 @Component({
+  standalone: false,
   selector: 'app-lights',
   templateUrl: './lights.component.html',
   styleUrls: ['./lights.component.css']

@@ -7,6 +7,7 @@ import { EventInfo, PumpChangeEvent } from '../app.events';
 
 
 @Component({
+  standalone: false,
   selector: 'app-pumps',
   templateUrl: './pumps.component.html',
   styleUrls: ['./pumps.component.css']
