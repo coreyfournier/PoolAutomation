@@ -38,8 +38,10 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.0"
   },
+  "//": "The tar override clears the tar security alerts, but the Angular CLI's package fetcher (pacote) fails with tar 8. Before running ng update or ng add, remove the tar line, run npm install, run the command, then put the line back and run npm install again.",
   "overrides": {
     "websocket-driver": "^0.8.0",
-    "terser": "^5.51.3"
+    "terser": "^5.51.3",
+    "tar": "^8.1.12"
   }
 }
