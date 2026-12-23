@@ -22,7 +22,6 @@ class StateLoggerMsSqlRepo():
         userId = re.findall("User Id=([a-zA-Z0-9\-_\.]+);", sqlConnection)
         password = re.findall("Password=([a-zA-Z0-9\+\-_=!\.]+);", sqlConnection)
         server = re.findall("Server=([a-zA-Z0-9\-_\.]+);", sqlConnection)        
-        logger.debug(f"password='{password}'")
         if(databaseName == None):
             databaseName = re.findall("Database=([a-zA-Z0-9\-_\.]+);", sqlConnection)
             if(len(databaseName) == 0):
